@@ -1,0 +1,9 @@
+data/
+bin/
+.git/
+.gitignore
+.env
+*.md
+*.exe
+*.test
+*.out

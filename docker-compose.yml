@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    container_name: meditacao-biofeedback-backend
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      GIN_MODE: release
+      DATA_FILE: /app/data/sessoes.json
+    volumes:
+      - meditacao-data:/app/data
+    restart: unless-stopped
+
+  # Frontend é um app iOS nativo (Swift + SwiftUI) e não possui Dockerfile:
+  # abra a pasta frontend/ no Xcode (macOS + Xcode 15+) e rode em um simulador.
+  # Veja frontend/README.md para o passo a passo (XcodeGen ou projeto manual).
+  # frontend:
+  #   build: ./frontend
+
+volumes:
+  meditacao-data:
